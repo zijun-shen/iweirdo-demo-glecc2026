@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>生詞表 · Vocabulary List | 怪胎 I WeirDo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f3f2;
+    --bg-card: #ffffff;
+    --ink: #2a2f3a;
+    --ink-light: #4a5568;
+    --ink-muted: #a87c84;
+    --blue: #b56576;
+    --blue-light: #cf94a0;
+    --blue-pale: #f3e7ea;
+    --slate: #a87c84;
+    --border: rgba(181,101,118,0.15);
+    --border-soft: rgba(181,101,118,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 400;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(244,246,248,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-back {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.82rem; letter-spacing: 0.14em;
+    color: var(--ink-muted); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-back:hover { color: var(--blue); }
+  .nav-back::before { content: "← "; }
+  .nav-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem; letter-spacing: 0.18em;
+    color: var(--slate); font-style: italic;
+  }
+
+  .hero {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 8rem 2.5rem 2rem;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: var(--blue);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+  .hero-count {
+    display: inline-block;
+    margin-top: 1.6rem;
+    padding: 0.35rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    color: var(--slate);
+    background: var(--bg-card);
+  }
+
+  .toolbar {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 2.5rem 1.5rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 220px;
+    max-width: 340px;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-card);
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .search-box:focus { border-color: var(--blue-light); }
+  .search-box::placeholder { color: var(--ink-muted); opacity: 0.7; }
+  .print-btn {
+    padding: 0.6rem 1.3rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .print-btn:hover { background: var(--blue-light); transform: translateY(-1px); }
+
+  .table-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 2.5rem 6rem;
+  }
+  .vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .vocab-table thead th {
+    text-align: left;
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    color: var(--blue);
+    background: var(--blue-pale);
+    padding: 1.1rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .vocab-table tbody td {
+    padding: 1.15rem 1.4rem;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: middle;
+  }
+  .vocab-table tbody tr:last-child td { border-bottom: none; }
+  .vocab-table tbody tr { transition: background 0.2s; }
+  .vocab-table tbody tr:hover { background: rgba(243,231,234,0.45); }
+
+  .col-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    width: 60px;
+  }
+  .col-word {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .col-pinyin {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.08rem;
+    letter-spacing: 0.04em;
+    color: var(--blue);
+    white-space: nowrap;
+  }
+  .col-pos {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 400;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    color: var(--slate);
+    white-space: nowrap;
+  }
+  .col-en {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-light);
+  }
+  .no-result {
+    text-align: center;
+    padding: 3rem;
+    color: var(--ink-muted);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    display: none;
+  }
+
+  .foot {
+    text-align: center;
+    padding: 2rem 2.5rem 4rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 720px) {
+    .nav { padding: 1rem 1.4rem; }
+    .hero { padding: 6.5rem 1.4rem 1.5rem; }
+    .toolbar, .table-wrap { padding-left: 1rem; padding-right: 1rem; }
+    .vocab-table thead { display: none; }
+    .vocab-table, .vocab-table tbody, .vocab-table tr, .vocab-table td { display: block; width: 100%; }
+    .vocab-table tr {
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.5rem 0.2rem;
+      background: var(--bg-card);
+    }
+    .vocab-table tbody td { border-bottom: none; padding: 0.35rem 1.2rem; }
+    .col-num { color: var(--blue); }
+    .col-word { font-size: 1.5rem; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .nav, .toolbar, .foot, .print-btn { display: none !important; }
+    .hero { padding: 1rem 0 1.2rem; }
+    .table-wrap { padding: 0; max-width: 100%; }
+    .vocab-table { border: 1px solid #ddd; border-radius: 0; }
+    .vocab-table thead th { background: #f3e7ea !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .vocab-table tbody tr { break-inside: avoid; page-break-inside: avoid; }
+    .col-word { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-back">Back to film</a>
+  <span class="nav-title">Vocabulary</span>
+</nav>
+
+<header class="hero">
+  <div class="hero-eyebrow">怪胎 · I WeirDo</div>
+  <h1>生詞表</h1>
+  <div class="hero-sub">Vocabulary List</div>
+  <div class="hero-count" id="count"></div>
+</header>
+
+<div class="toolbar">
+  <input type="text" id="search" class="search-box" placeholder="搜尋 漢字 / pinyin / English…" />
+  <button class="print-btn" onclick="window.print()">Print / PDF</button>
+</div>
+
+<main class="table-wrap">
+  <table class="vocab-table">
+    <thead>
+      <tr>
+        <th class="col-num">編號</th>
+        <th>中文</th>
+        <th>拼音</th>
+        <th>詞性</th>
+        <th>英文</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <div class="no-result" id="noResult">No matching words.</div>
+</main>
+
+<footer class="foot">Between Characters · 怪胎 I WeirDo · GLECC2026</footer>
+
+<script>
+  const VOCAB = [{"w": "強迫症", "p": "qiáng pò zhèng", "e": "OCD; obsessive-compulsive disorder", "pos": "名詞"}, {"w": "潔癖", "p": "jié pì", "e": "germaphobia; obsession with cleanliness", "pos": "名詞"}, {"w": "固定步伐", "p": "gù dìng bù fá", "e": "fixed steps; a fixed walking routine", "pos": "名詞"}, {"w": "日復一日", "p": "rì fù yī rì", "e": "day after day", "pos": "成語"}, {"w": "千篇一律", "p": "qiān piān yī lǜ", "e": "monotonous; always the same", "pos": "成語"}, {"w": "與世隔絕", "p": "yǔ shì gé jué", "e": "to be isolated from society; cut off from the world", "pos": "成語"}, {"w": "渾身不對勁", "p": "hún shēn bú duì jìn", "e": "to feel wrong all over; to feel uncomfortable", "pos": "慣用語"}, {"w": "異類", "p": "yì lèi", "e": "outsider; weirdo; someone seen as different", "pos": "名詞"}, {"w": "制約", "p": "zhì yuē", "e": "to be constrained by; to be controlled by", "pos": "動詞"}, {"w": "作息", "p": "zuò xí", "e": "daily routine; schedule", "pos": "名詞"}, {"w": "恰巧", "p": "qià qiǎo", "e": "by chance; coincidentally", "pos": "副詞"}, {"w": "同路人", "p": "tóng lù rén", "e": "people who share the same experience or situation", "pos": "名詞"}, {"w": "顧名思義", "p": "gù míng sī yì", "e": "as the name suggests", "pos": "成語"}, {"w": "罹患", "p": "lí huàn", "e": "to suffer from; to be diagnosed with", "pos": "動詞"}, {"w": "搞曖昧", "p": "gǎo ài mèi", "e": "to have an ambiguous romantic relationship", "pos": "動詞・口語"}, {"w": "告白", "p": "gào bái", "e": "to confess one's feelings", "pos": "動詞"}, {"w": "一言為定", "p": "yì yán wéi dìng", "e": "it's a deal; to make a promise", "pos": "成語"}, {"w": "細菌", "p": "xì jùn", "e": "germs / bacteria", "pos": "名詞"}, {"w": "望塵莫及", "p": "wàng chén mò jí", "e": "to be far behind; unable to catch up", "pos": "成語"}, {"w": "天作之合", "p": "tiān zuò zhī hé", "e": "a match made in heaven", "pos": "成語"}, {"w": "詛咒", "p": "zǔ zhòu", "e": "curse", "pos": "名詞・動詞"}, {"w": "命中注定", "p": "mìng zhōng zhù dìng", "e": "destined; meant to be", "pos": "成語"}, {"w": "冥冥之中", "p": "míng míng zhī zhōng", "e": "as if guided by an unseen force; in a mysterious way", "pos": "成語"}, {"w": "剝奪", "p": "bō duó", "e": "to deprive; to take away", "pos": "動詞"}, {"w": "轟轟烈烈", "p": "hōng hōng liè liè", "e": "passionately; dramatically and intensely", "pos": "成語"}, {"w": "生不如死", "p": "shēng bù rú sǐ", "e": "a fate worse than death", "pos": "成語"}, {"w": "毫無徵兆", "p": "háo wú zhēng zhào", "e": "without any warning signs", "pos": "慣用語"}, {"w": "求神問卜", "p": "qiú shén wèn bǔ", "e": "to seek answers from gods or fortune telling", "pos": "動詞"}, {"w": "爾虞我詐", "p": "ěr yú wǒ zhà", "e": "scheming against one another; mutual deception", "pos": "成語"}, {"w": "勾心鬥角", "p": "gōu xīn dòu jiǎo", "e": "to scheme and fight against one another", "pos": "成語"}, {"w": "做牛做馬", "p": "zuò niú zuò mǎ", "e": "to work extremely hard; to toil like an ox or horse", "pos": "慣用語"}, {"w": "戒心", "p": "jiè xīn", "e": "wariness; guardedness", "pos": "名詞"}, {"w": "糾結", "p": "jiū jié", "e": "to struggle emotionally; to feel conflicted", "pos": "動詞・形容"}, {"w": "不甘心", "p": "bù gān xīn", "e": "unwilling to accept the situation", "pos": "形容詞"}, {"w": "致命傷", "p": "zhì mìng shāng", "e": "fatal flaw; fatal weakness", "pos": "名詞"}, {"w": "自生自滅", "p": "zì shēng zì miè", "e": "to fend for oneself; to be left to survive on one's own", "pos": "成語"}, {"w": "甘心", "p": "gān xīn", "e": "to be willing to accept something; here: unwilling to accept the situation", "pos": "動詞・形容"}];
+
+  const tbody = document.getElementById('tbody');
+  const countEl = document.getElementById('count');
+  const searchEl = document.getElementById('search');
+  const noResult = document.getElementById('noResult');
+
+  function render(list) {
+    tbody.innerHTML = '';
+    list.forEach((v, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="col-num">${String(i + 1).padStart(2, '0')}</td>
+        <td class="col-word">${v.w}</td>
+        <td class="col-pinyin">${v.p}</td>
+        <td class="col-pos">${v.pos || ''}</td>
+        <td class="col-en">${v.e}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+    noResult.style.display = list.length ? 'none' : 'block';
+  }
+
+  function normalize(s) { return (s || '').toLowerCase(); }
+
+  searchEl.addEventListener('input', () => {
+    const q = normalize(searchEl.value);
+    if (!q) { render(VOCAB); return; }
+    const filtered = VOCAB.filter(v =>
+      normalize(v.w).includes(q) ||
+      normalize(v.p).includes(q) ||
+      normalize(v.e).includes(q) ||
+      normalize(v.pos).includes(q)
+    );
+    render(filtered);
+  });
+
+  countEl.textContent = VOCAB.length + ' words';
+  render(VOCAB);
+</script>
+
+</body>
+</html>
